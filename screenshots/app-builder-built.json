@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Penjualan Ikan Sidiq — Dashboard Penjualan Ikan",
+      "hasCanvas": false,
+      "bodyTextLen": 1207,
+      "bodyTextHash": "46c761ede2c558d5e357fa2af1facacea8cb242680212b4e7773d3b524099423",
+      "bodyTextPrefix": "Perikanan Sabak Sentral Penjualan Ikan Sidiq Dashboard Katalog I",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Penjualan Ikan Sidiq — Dashboard Penjualan Ikan",
+      "hasCanvas": false,
+      "bodyTextLen": 1040,
+      "bodyTextHash": "e2c486650014fc83c7c83202638d101edbecb10e4899cb99fe912c572a06546d",
+      "bodyTextPrefix": "Penjualan Ikan Sidiq 3 F Ringkasan toko Selasa, 15 September 202",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}
