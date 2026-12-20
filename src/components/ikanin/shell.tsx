@@ -1,18 +1,19 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   ArrowRight,
   Bell,
-  FlaskConical,
+  Ellipsis,
   HardDrive,
   LayoutDashboard,
   LogOut,
   Repeat2,
+  ShoppingCart,
   Store,
 } from "lucide-react";
-import { ADMIN_NAV, CASHIER_NAV, PAGE_TITLES, type PageKey } from "@/lib/ikanin/types";
+import { PAGE_TITLES, canOpenCashier, isOfficeRole, navFor, roleLabel, type PageKey } from "@/lib/ikanin/types";
 import { cartTotal, expiresSoon, lowProducts } from "@/lib/ikanin/engine";
-import { kg, rp } from "@/lib/ikanin/format";
+import { rp } from "@/lib/ikanin/format";
 import { useIkanin } from "@/lib/ikanin/store";
 import { Brand } from "./brand";
 import { NavIcon } from "./nav-icons";
@@ -25,44 +26,62 @@ const PATH_PAGE: Record<string, PageKey> = {
   "/laporan": "reports",
   "/penjualan": "sales",
   "/riwayat": "history",
+  "/bermasalah": "problems",
+  "/pengeluaran": "expenses",
+  "/pelanggan": "customers",
+  "/pengaturan": "settings",
 };
 
 export function AppShell({ children }: { children: ReactNode }) {
   const hydrate = useIkanin((s) => s.hydrate);
   const shop = useIkanin((s) => s.shop);
   const role = useIkanin((s) => s.role);
+  const session = useIkanin((s) => s.session);
   const setRole = useIkanin((s) => s.setRole);
   const openModal = useIkanin((s) => s.openModal);
   const cart = useIkanin((s) => s.cart);
   const toast = useIkanin((s) => s.toast);
+  const cloud = useIkanin((s) => s.cloud);
+  const cloudError = useIkanin((s) => s.cloudError);
+  const saving = useIkanin((s) => s.saving);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const navigate = useNavigate();
   const page = PATH_PAGE[pathname] ?? "dashboard";
-  const nav = role === "admin" ? ADMIN_NAV : CASHIER_NAV;
+  const nav = navFor(role);
   const alerts = lowProducts(shop).length + expiresSoon(shop).length;
+  const canSwitch = canOpenCashier(session?.role);
+  const office = isOfficeRole(role);
+  const displayName = session?.displayName || "Pengguna";
+  const initial = displayName.slice(0, 1).toUpperCase();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     hydrate();
   }, [hydrate]);
 
   useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     const allowed = nav.some((n) => n.href === pathname);
     if (!allowed) {
-      void navigate({ to: role === "admin" ? "/" : "/penjualan" });
+      void navigate({ to: isOfficeRole(role) ? "/" : "/penjualan" });
     }
   }, [nav, pathname, role, navigate]);
 
   function switchRole() {
-    const next = role === "admin" ? "cashier" : "admin";
+    const home = session?.role === "staff" ? "staff" : "admin";
+    const next = role === "cashier" ? home : "cashier";
     setRole(next);
-    void navigate({ to: next === "admin" ? "/" : "/penjualan" });
+    void navigate({ to: next === "cashier" ? "/penjualan" : "/" });
   }
 
   return (
-    <div className="shell">
-      <aside className="sidebar">
+    <div className={"shell" + (page === "sales" ? " neon-sale" : "")}>
+      <aside className={"sidebar" + (menuOpen ? " open" : "")}>
         <Brand />
-        <nav className={"nav " + (role === "cashier" ? "cashier" : "")} aria-label={role === "admin" ? "Navigasi admin" : "Navigasi kasir"}>
+        <nav className={"nav " + (role === "cashier" ? "cashier" : "")} aria-label={office ? "Navigasi toko" : "Navigasi kasir"}>
           {nav.map((item) => (
             <Link
               key={item.key}
@@ -80,11 +99,13 @@ export function AppShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <button className="nav-button" type="button" onClick={switchRole} title={role === "admin" ? "Buka layar kasir" : "Kembali ke admin"}>
-            {role === "admin" ? <Store /> : <LayoutDashboard />}
-            <span>{role === "admin" ? "Buka layar kasir" : "Kembali ke admin"}</span>
-          </button>
-          {role === "admin" ? (
+          {canSwitch ? (
+            <button className="nav-button" type="button" onClick={switchRole} title={role === "cashier" ? "Kembali ke " + roleLabel(session?.role) : "Buka layar kasir"}>
+              {role === "cashier" ? <LayoutDashboard /> : <Store />}
+              <span>{role === "cashier" ? "Kembali ke " + roleLabel(session?.role) : "Buka layar kasir"}</span>
+            </button>
+          ) : null}
+          {office ? (
             <div className="backup-info">
               <div className="backup-title">
                 <HardDrive />
@@ -93,10 +114,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           ) : null}
           <div className="profile">
-            <div className="avatar lime">F</div>
+            <div className="avatar lime">{initial}</div>
             <div>
-              <strong>Fikri</strong>
-              <small>{role === "admin" ? "Administrator" : "Kasir"}</small>
+              <strong>{displayName}</strong>
+              <small>{roleLabel(role)}</small>
             </div>
             <button type="button" title="Keluar" onClick={() => openModal({ kind: "account" })}>
               <LogOut />
@@ -106,18 +127,31 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
       <div className="workspace">
         <header className="topbar">
-          <Brand className="mobile-brand" compact />
+          <div className="topbar-lead">
+            <button
+              className="menu-toggle"
+              type="button"
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <Ellipsis />
+            </button>
+            <Brand className="mobile-brand" compact />
+          </div>
           <div className="breadcrumb">
             <strong>{PAGE_TITLES[page]}</strong>
           </div>
           <div className="top-actions">
-            <span className="mode-note">Pratinjau · data contoh</span>
-            <button className="button subtle small-btn" type="button" onClick={switchRole}>
-              <Repeat2 />
-              {role === "admin" ? "Layar kasir" : "Admin"}
-            </button>
+            <span className="mode-note">{roleLabel(role)} toko</span>
+            {canSwitch ? (
+              <button className="button subtle small-btn" type="button" onClick={switchRole}>
+                <Repeat2 />
+                {role === "cashier" ? "Kembali" : "Layar kasir"}
+              </button>
+            ) : null}
             <div className="separator" />
-            {role === "admin" ? (
+            {office ? (
               <button
                 className="button icon-only subtle notice-button"
                 type="button"
@@ -129,43 +163,55 @@ export function AppShell({ children }: { children: ReactNode }) {
               </button>
             ) : null}
             <button className="avatar" type="button" aria-label="Akun dan pengaturan" onClick={() => openModal({ kind: "account" })}>
-              F
+              {initial}
             </button>
           </div>
         </header>
         <main className={"main" + (page === "sales" ? " cashier-main" : "")} id="main" tabIndex={-1}>
           {children}
           <footer className="footer-line">
-            <span>
-              <FlaskConical />
-              Data contoh · pratinjau desain
+            <span className={"cloud-status " + (saving ? "unknown" : cloud)}>
+              {saving
+                ? "Menyimpan ke database…"
+                : cloud === "ok"
+                  ? "Tersimpan ke database"
+                  : cloud === "off"
+                    ? cloudError || "Gagal menyimpan ke database"
+                    : "Menyimpan ke database…"}
             </span>
             <span>
-              Perikanan Sabak Sentral · {role === "admin" ? "Admin" : "Kasir"}
+              Perikanan Sabak Sentral · {roleLabel(role)}
             </span>
           </footer>
         </main>
       </div>
-      <nav className={"bottom-nav " + (role === "cashier" ? "cashier" : "")} aria-label="Navigasi bawah">
-        {nav.map((item) => (
-          <Link key={item.key} to={item.href} className={page === item.key ? "active" : ""}>
-            <NavIcon name={item.key} />
-            <span>{item.label === "Katalog Ikan" ? "Katalog" : item.label === "Stok & Batch" ? "Stok" : item.label}</span>
-          </Link>
-        ))}
-      </nav>
+      {menuOpen ? <button className="nav-scrim" type="button" aria-label="Tutup menu" onClick={() => setMenuOpen(false)} /> : null}
       {page === "sales" && cart.length ? (
         <button className="mobile-cartbar" type="button" onClick={() => openModal({ kind: "cart" })}>
-          <span className="cart-qty">{cart.length}</span>
-          <div>
-            <strong>{rp(cartTotal(shop, cart))}</strong>
-            <small>
-              Lihat keranjang · {kg(cart.reduce((s, x) => s + x.grams, 0))}
-            </small>
-          </div>
+          <span className="cart-badge">
+            <ShoppingCart />
+            <b>{cart.length}</b>
+          </span>
+          <span className="cart-label">Lihat keranjang · {cart.length} item</span>
+          <strong>{rp(cartTotal(shop, cart))}</strong>
           <ArrowRight />
         </button>
       ) : null}
+      <nav className={"bottom-nav" + (role === "cashier" ? " cashier" : "")} aria-label="Navigasi bawah">
+        {nav
+          .filter((item) => ["dashboard", "catalog", "stock", "sales", "history", "reports", "settings"].includes(item.key))
+          .map((item) => (
+          <Link
+            key={item.key}
+            to={item.href}
+            className={page === item.key ? "active" : ""}
+            aria-current={page === item.key ? "page" : undefined}
+          >
+            <NavIcon name={item.key} />
+            <span>{item.label}</span>
+          </Link>
+        ))}
+      </nav>
       <ModalHost />
       <div id="toast" className={toast ? "show" : ""} role="status" aria-live="polite">
         {toast}

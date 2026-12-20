@@ -157,6 +157,14 @@ export default defineConfig(({ command, isPreview }) => ({
     strictPort: true,
   },
   resolve: { tsconfigPaths: true },
+  define: {
+    "import.meta.env.VITE_IKAN_BUILD": JSON.stringify(
+      process.env.VERCEL_GIT_COMMIT_SHA || (command === "build" ? String(Date.now()) : "dev"),
+    ),
+  },
+  build: {
+    modulePreload: false,
+  },
   plugins: [
     pgliteBootstrapPlugin(),
     // Before tanstackStart so /auth/popup never falls through to the SPA.
@@ -166,7 +174,13 @@ export default defineConfig(({ command, isPreview }) => ({
     // PWA head + ?install=1 tutorial page; runs before Start/Nitro.
     grokPwaPlugin(),
     tailwindcss(),
-    tanstackStart(),
+    tanstackStart({
+      router: {
+        codeSplittingOptions: {
+          defaultBehavior: [],
+        },
+      },
+    }),
     ...(command === "build" || isPreview
       ? [
           nitro({

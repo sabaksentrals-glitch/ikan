@@ -31,6 +31,15 @@ export function todayWIB(): string {
   return `${get("year")}-${get("month")}-${get("day")}`;
 }
 
+export function hourWIB(): number {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Jakarta",
+    hour: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(new Date());
+  return Number(parts.find((p) => p.type === "hour")?.value ?? "0");
+}
+
 export function nowLocal(): string {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Jakarta",
@@ -82,14 +91,24 @@ export function fmtTime(d: string): string {
 }
 
 export function rp(n: number): string {
-  return "Rp " + Math.round(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return "Rp\u00a0" + formatRpInput(Math.round(n || 0));
 }
 
 export function rpShort(n: number): string {
   const v = Math.round(n || 0);
-  if (v >= 1_000_000) return "Rp " + num(v / 1_000_000) + " jt";
-  if (v >= 1_000) return "Rp " + num(v / 1_000, 0) + " rb";
+  if (v >= 1_000_000) return "Rp\u00a0" + num(v / 1_000_000) + "\u00a0jt";
+  if (v >= 1_000) return "Rp\u00a0" + num(v / 1_000, 0) + "\u00a0rb";
   return rp(v);
+}
+
+export function formatRpInput(n: number | string): string {
+  const digits = String(n ?? "").replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+  if (!digits) return "";
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+export function parseRp(n: number | string): number {
+  return Number(String(n ?? "").replace(/\D/g, "")) || 0;
 }
 
 export function num(n: number, digits = 1): string {
@@ -117,7 +136,17 @@ export function uid(): string {
 export function paymentLabel(method: string): string {
   if (method === "cash") return "Tunai";
   if (method === "qris") return "QRIS";
+  if (method === "hutang") return "Hutang";
   return "Transfer";
+}
+
+export function isOpenDebt(sale: { payment_method: string; debt_cleared_at?: string }) {
+  return sale.payment_method === "hutang" && !sale.debt_cleared_at;
+}
+
+export function salePayStatus(sale: { payment_method: string; debt_cleared_at?: string }) {
+  if (sale.payment_method !== "hutang") return "Lunas";
+  return sale.debt_cleared_at ? "Hutang lunas" : "Hutang";
 }
 
 export function isPhotoDataUrl(photo: string): boolean {

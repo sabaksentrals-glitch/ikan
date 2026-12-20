@@ -82,13 +82,15 @@ export function TrendChart({ shop }: { shop: ShopState }) {
   const labelStep = series.length <= 8 ? 1 : Math.ceil(series.length / 7);
 
   function onSpan(value: string) {
-    setChartDays(Number(value) as 7 | 14 | 30);
+    setChartDays(Number(value) as 1 | 7 | 14 | 30);
   }
 
   const chartLabel =
     days === "range"
       ? `${dateText(rangeFrom, { day: "numeric", month: "short" })} – ${dateText(rangeTo, { day: "numeric", month: "short" })}`
-      : `${days} hari terakhir`;
+      : days === 1
+        ? `Hari ini · ${dateText(asOf, { day: "numeric", month: "short" })}`
+        : `${days} hari terakhir`;
 
   return (
     <div className="trend-chart">
@@ -118,6 +120,7 @@ export function TrendChart({ shop }: { shop: ShopState }) {
             value={String(days)}
             label={chartLabel}
             options={[
+              { value: "1", label: "Hari ini · " + dateText(asOf, { day: "numeric", month: "short", year: "numeric" }) },
               { value: "7", label: "7 hari terakhir" },
               { value: "14", label: "14 hari terakhir" },
               { value: "30", label: "30 hari terakhir" },
@@ -166,13 +169,13 @@ export function TrendChart({ shop }: { shop: ShopState }) {
               </g>
             );
           })}
-          {area ? <path d={area} fill="#1a73e8" fillOpacity="0.08" /> : null}
+          {area ? <path d={area} fill="#00bfff" fillOpacity="0.16" /> : null}
           {points.length ? (
-            <path d={line} fill="none" stroke="#1a73e8" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
+            <path d={line} fill="none" stroke="#00bfff" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" />
           ) : null}
           {points.map((p, i) => (
             <g key={p.date} onMouseEnter={() => setHover(i)}>
-              <circle cx={p.x} cy={p.y} r={i === active ? 7 : 5} fill="#fff" stroke="#1a73e8" strokeWidth="2.4" />
+              <circle cx={p.x} cy={p.y} r={i === active ? 7 : 5} fill="#fff" stroke="#00bfff" strokeWidth="2.4" />
               <text x={p.x} y={H - 10} textAnchor="middle">
                 {i === 0 || i === series.length - 1 || i % labelStep === 0
                   ? dateText(p.date, { day: "numeric", month: "short" })

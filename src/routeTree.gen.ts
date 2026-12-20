@@ -10,20 +10,67 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppBermasalahRouteImport } from './routes/_app/bermasalah'
+import { Route as AppDompetRouteImport } from './routes/_app/dompet'
+import { Route as AppHutangRouteImport } from './routes/_app/hutang'
+import { Route as AppKasirRouteImport } from './routes/_app/kasir'
 import { Route as AppKatalogRouteImport } from './routes/_app/katalog'
 import { Route as AppLaporanRouteImport } from './routes/_app/laporan'
+import { Route as AppPelangganRouteImport } from './routes/_app/pelanggan'
+import { Route as AppPengaturanRouteImport } from './routes/_app/pengaturan'
+import { Route as AppPengeluaranRouteImport } from './routes/_app/pengeluaran'
 import { Route as AppPenjualanRouteImport } from './routes/_app/penjualan'
 import { Route as AppRiwayatRouteImport } from './routes/_app/riwayat'
+import { Route as AppSampahRouteImport } from './routes/_app/sampah'
+import { Route as AppSetoranRouteImport } from './routes/_app/setoran'
 import { Route as AppStokRouteImport } from './routes/_app/stok'
+import { Route as ApiSplatRouteImport } from './routes/api/$'
+import { Route as ApiKasirLogRouteImport } from './routes/api/kasir-log'
+import { Route as ApiLoginRouteImport } from './routes/api/login'
+import { Route as ApiLogoutRouteImport } from './routes/api/logout'
+import { Route as ApiSessionRouteImport } from './routes/api/session'
+import { Route as ApiShopRouteImport } from './routes/api/shop'
+import { Route as ApiShopInfoRouteImport } from './routes/api/shop-info'
+import { Route as ApiShopPhotosRouteImport } from './routes/api/shop-photos'
+import { Route as ApiShopSaveRouteImport } from './routes/api/shop-save'
+import { Route as ApiActionsActionRouteImport } from './routes/api/actions/$action'
+import { Route as ApiBackupsIdRouteImport } from './routes/api/backups/$id'
+import { Route as ApiPhotosIdRouteImport } from './routes/api/photos/$id'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppBermasalahRoute = AppBermasalahRouteImport.update({
+  id: '/bermasalah',
+  path: '/bermasalah',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDompetRoute = AppDompetRouteImport.update({
+  id: '/dompet',
+  path: '/dompet',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppHutangRoute = AppHutangRouteImport.update({
+  id: '/hutang',
+  path: '/hutang',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppKasirRoute = AppKasirRouteImport.update({
+  id: '/kasir',
+  path: '/kasir',
   getParentRoute: () => AppRoute,
 } as any)
 const AppKatalogRoute = AppKatalogRouteImport.update({
@@ -36,6 +83,21 @@ const AppLaporanRoute = AppLaporanRouteImport.update({
   path: '/laporan',
   getParentRoute: () => AppRoute,
 } as any)
+const AppPelangganRoute = AppPelangganRouteImport.update({
+  id: '/pelanggan',
+  path: '/pelanggan',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPengaturanRoute = AppPengaturanRouteImport.update({
+  id: '/pengaturan',
+  path: '/pengaturan',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPengeluaranRoute = AppPengeluaranRouteImport.update({
+  id: '/pengeluaran',
+  path: '/pengeluaran',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppPenjualanRoute = AppPenjualanRouteImport.update({
   id: '/penjualan',
   path: '/penjualan',
@@ -46,56 +108,283 @@ const AppRiwayatRoute = AppRiwayatRouteImport.update({
   path: '/riwayat',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSampahRoute = AppSampahRouteImport.update({
+  id: '/sampah',
+  path: '/sampah',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSetoranRoute = AppSetoranRouteImport.update({
+  id: '/setoran',
+  path: '/setoran',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppStokRoute = AppStokRouteImport.update({
   id: '/stok',
   path: '/stok',
   getParentRoute: () => AppRoute,
 } as any)
+const ApiSplatRoute = ApiSplatRouteImport.update({
+  id: '/api/$',
+  path: '/api/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiKasirLogRoute = ApiKasirLogRouteImport.update({
+  id: '/api/kasir-log',
+  path: '/api/kasir-log',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLoginRoute = ApiLoginRouteImport.update({
+  id: '/api/login',
+  path: '/api/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLogoutRoute = ApiLogoutRouteImport.update({
+  id: '/api/logout',
+  path: '/api/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSessionRoute = ApiSessionRouteImport.update({
+  id: '/api/session',
+  path: '/api/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiShopRoute = ApiShopRouteImport.update({
+  id: '/api/shop',
+  path: '/api/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiShopInfoRoute = ApiShopInfoRouteImport.update({
+  id: '/api/shop-info',
+  path: '/api/shop-info',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiShopPhotosRoute = ApiShopPhotosRouteImport.update({
+  id: '/api/shop-photos',
+  path: '/api/shop-photos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiShopSaveRoute = ApiShopSaveRouteImport.update({
+  id: '/api/shop-save',
+  path: '/api/shop-save',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiActionsActionRoute = ApiActionsActionRouteImport.update({
+  id: '/api/actions/$action',
+  path: '/api/actions/$action',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBackupsIdRoute = ApiBackupsIdRouteImport.update({
+  id: '/api/backups/$id',
+  path: '/api/backups/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPhotosIdRoute = ApiPhotosIdRouteImport.update({
+  id: '/api/photos/$id',
+  path: '/api/photos/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/login': typeof LoginRoute
+  '/bermasalah': typeof AppBermasalahRoute
+  '/dompet': typeof AppDompetRoute
+  '/hutang': typeof AppHutangRoute
+  '/kasir': typeof AppKasirRoute
   '/katalog': typeof AppKatalogRoute
   '/laporan': typeof AppLaporanRoute
+  '/pelanggan': typeof AppPelangganRoute
+  '/pengaturan': typeof AppPengaturanRoute
+  '/pengeluaran': typeof AppPengeluaranRoute
   '/penjualan': typeof AppPenjualanRoute
   '/riwayat': typeof AppRiwayatRoute
+  '/sampah': typeof AppSampahRoute
+  '/setoran': typeof AppSetoranRoute
   '/stok': typeof AppStokRoute
+  '/api/$': typeof ApiSplatRoute
+  '/api/kasir-log': typeof ApiKasirLogRoute
+  '/api/login': typeof ApiLoginRoute
+  '/api/logout': typeof ApiLogoutRoute
+  '/api/session': typeof ApiSessionRoute
+  '/api/shop': typeof ApiShopRoute
+  '/api/shop-info': typeof ApiShopInfoRoute
+  '/api/shop-photos': typeof ApiShopPhotosRoute
+  '/api/shop-save': typeof ApiShopSaveRoute
+  '/api/actions/$action': typeof ApiActionsActionRoute
+  '/api/backups/$id': typeof ApiBackupsIdRoute
+  '/api/photos/$id': typeof ApiPhotosIdRoute
 }
 export interface FileRoutesByTo {
+  '/login': typeof LoginRoute
+  '/bermasalah': typeof AppBermasalahRoute
+  '/dompet': typeof AppDompetRoute
+  '/hutang': typeof AppHutangRoute
+  '/kasir': typeof AppKasirRoute
   '/katalog': typeof AppKatalogRoute
   '/laporan': typeof AppLaporanRoute
+  '/pelanggan': typeof AppPelangganRoute
+  '/pengaturan': typeof AppPengaturanRoute
+  '/pengeluaran': typeof AppPengeluaranRoute
   '/penjualan': typeof AppPenjualanRoute
   '/riwayat': typeof AppRiwayatRoute
+  '/sampah': typeof AppSampahRoute
+  '/setoran': typeof AppSetoranRoute
   '/stok': typeof AppStokRoute
+  '/api/$': typeof ApiSplatRoute
+  '/api/kasir-log': typeof ApiKasirLogRoute
+  '/api/login': typeof ApiLoginRoute
+  '/api/logout': typeof ApiLogoutRoute
+  '/api/session': typeof ApiSessionRoute
+  '/api/shop': typeof ApiShopRoute
+  '/api/shop-info': typeof ApiShopInfoRoute
+  '/api/shop-photos': typeof ApiShopPhotosRoute
+  '/api/shop-save': typeof ApiShopSaveRoute
   '/': typeof AppIndexRoute
+  '/api/actions/$action': typeof ApiActionsActionRoute
+  '/api/backups/$id': typeof ApiBackupsIdRoute
+  '/api/photos/$id': typeof ApiPhotosIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_app/bermasalah': typeof AppBermasalahRoute
+  '/_app/dompet': typeof AppDompetRoute
+  '/_app/hutang': typeof AppHutangRoute
+  '/_app/kasir': typeof AppKasirRoute
   '/_app/katalog': typeof AppKatalogRoute
   '/_app/laporan': typeof AppLaporanRoute
+  '/_app/pelanggan': typeof AppPelangganRoute
+  '/_app/pengaturan': typeof AppPengaturanRoute
+  '/_app/pengeluaran': typeof AppPengeluaranRoute
   '/_app/penjualan': typeof AppPenjualanRoute
   '/_app/riwayat': typeof AppRiwayatRoute
+  '/_app/sampah': typeof AppSampahRoute
+  '/_app/setoran': typeof AppSetoranRoute
   '/_app/stok': typeof AppStokRoute
+  '/api/$': typeof ApiSplatRoute
+  '/api/kasir-log': typeof ApiKasirLogRoute
+  '/api/login': typeof ApiLoginRoute
+  '/api/logout': typeof ApiLogoutRoute
+  '/api/session': typeof ApiSessionRoute
+  '/api/shop': typeof ApiShopRoute
+  '/api/shop-info': typeof ApiShopInfoRoute
+  '/api/shop-photos': typeof ApiShopPhotosRoute
+  '/api/shop-save': typeof ApiShopSaveRoute
   '/_app/': typeof AppIndexRoute
+  '/api/actions/$action': typeof ApiActionsActionRoute
+  '/api/backups/$id': typeof ApiBackupsIdRoute
+  '/api/photos/$id': typeof ApiPhotosIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/katalog' | '/laporan' | '/penjualan' | '/riwayat' | '/stok'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/bermasalah'
+    | '/dompet'
+    | '/hutang'
+    | '/kasir'
+    | '/katalog'
+    | '/laporan'
+    | '/pelanggan'
+    | '/pengaturan'
+    | '/pengeluaran'
+    | '/penjualan'
+    | '/riwayat'
+    | '/sampah'
+    | '/setoran'
+    | '/stok'
+    | '/api/$'
+    | '/api/kasir-log'
+    | '/api/login'
+    | '/api/logout'
+    | '/api/session'
+    | '/api/shop'
+    | '/api/shop-info'
+    | '/api/shop-photos'
+    | '/api/shop-save'
+    | '/api/actions/$action'
+    | '/api/backups/$id'
+    | '/api/photos/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/katalog' | '/laporan' | '/penjualan' | '/riwayat' | '/stok' | '/'
+  to:
+    | '/login'
+    | '/bermasalah'
+    | '/dompet'
+    | '/hutang'
+    | '/kasir'
+    | '/katalog'
+    | '/laporan'
+    | '/pelanggan'
+    | '/pengaturan'
+    | '/pengeluaran'
+    | '/penjualan'
+    | '/riwayat'
+    | '/sampah'
+    | '/setoran'
+    | '/stok'
+    | '/api/$'
+    | '/api/kasir-log'
+    | '/api/login'
+    | '/api/logout'
+    | '/api/session'
+    | '/api/shop'
+    | '/api/shop-info'
+    | '/api/shop-photos'
+    | '/api/shop-save'
+    | '/'
+    | '/api/actions/$action'
+    | '/api/backups/$id'
+    | '/api/photos/$id'
   id:
     | '__root__'
     | '/_app'
+    | '/login'
+    | '/_app/bermasalah'
+    | '/_app/dompet'
+    | '/_app/hutang'
+    | '/_app/kasir'
     | '/_app/katalog'
     | '/_app/laporan'
+    | '/_app/pelanggan'
+    | '/_app/pengaturan'
+    | '/_app/pengeluaran'
     | '/_app/penjualan'
     | '/_app/riwayat'
+    | '/_app/sampah'
+    | '/_app/setoran'
     | '/_app/stok'
+    | '/api/$'
+    | '/api/kasir-log'
+    | '/api/login'
+    | '/api/logout'
+    | '/api/session'
+    | '/api/shop'
+    | '/api/shop-info'
+    | '/api/shop-photos'
+    | '/api/shop-save'
     | '/_app/'
+    | '/api/actions/$action'
+    | '/api/backups/$id'
+    | '/api/photos/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  ApiSplatRoute: typeof ApiSplatRoute
+  ApiKasirLogRoute: typeof ApiKasirLogRoute
+  ApiLoginRoute: typeof ApiLoginRoute
+  ApiLogoutRoute: typeof ApiLogoutRoute
+  ApiSessionRoute: typeof ApiSessionRoute
+  ApiShopRoute: typeof ApiShopRoute
+  ApiShopInfoRoute: typeof ApiShopInfoRoute
+  ApiShopPhotosRoute: typeof ApiShopPhotosRoute
+  ApiShopSaveRoute: typeof ApiShopSaveRoute
+  ApiActionsActionRoute: typeof ApiActionsActionRoute
+  ApiBackupsIdRoute: typeof ApiBackupsIdRoute
+  ApiPhotosIdRoute: typeof ApiPhotosIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -107,11 +396,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_app/': {
       id: '/_app/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/bermasalah': {
+      id: '/_app/bermasalah'
+      path: '/bermasalah'
+      fullPath: '/bermasalah'
+      preLoaderRoute: typeof AppBermasalahRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/dompet': {
+      id: '/_app/dompet'
+      path: '/dompet'
+      fullPath: '/dompet'
+      preLoaderRoute: typeof AppDompetRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/hutang': {
+      id: '/_app/hutang'
+      path: '/hutang'
+      fullPath: '/hutang'
+      preLoaderRoute: typeof AppHutangRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/kasir': {
+      id: '/_app/kasir'
+      path: '/kasir'
+      fullPath: '/kasir'
+      preLoaderRoute: typeof AppKasirRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/katalog': {
@@ -128,6 +452,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppLaporanRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/pelanggan': {
+      id: '/_app/pelanggan'
+      path: '/pelanggan'
+      fullPath: '/pelanggan'
+      preLoaderRoute: typeof AppPelangganRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/pengaturan': {
+      id: '/_app/pengaturan'
+      path: '/pengaturan'
+      fullPath: '/pengaturan'
+      preLoaderRoute: typeof AppPengaturanRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/pengeluaran': {
+      id: '/_app/pengeluaran'
+      path: '/pengeluaran'
+      fullPath: '/pengeluaran'
+      preLoaderRoute: typeof AppPengeluaranRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/penjualan': {
       id: '/_app/penjualan'
       path: '/penjualan'
@@ -142,6 +487,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRiwayatRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/sampah': {
+      id: '/_app/sampah'
+      path: '/sampah'
+      fullPath: '/sampah'
+      preLoaderRoute: typeof AppSampahRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/setoran': {
+      id: '/_app/setoran'
+      path: '/setoran'
+      fullPath: '/setoran'
+      preLoaderRoute: typeof AppSetoranRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/stok': {
       id: '/_app/stok'
       path: '/stok'
@@ -149,23 +508,125 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppStokRouteImport
       parentRoute: typeof AppRoute
     }
+    '/api/$': {
+      id: '/api/$'
+      path: '/api/$'
+      fullPath: '/api/$'
+      preLoaderRoute: typeof ApiSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/kasir-log': {
+      id: '/api/kasir-log'
+      path: '/api/kasir-log'
+      fullPath: '/api/kasir-log'
+      preLoaderRoute: typeof ApiKasirLogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/login': {
+      id: '/api/login'
+      path: '/api/login'
+      fullPath: '/api/login'
+      preLoaderRoute: typeof ApiLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/logout': {
+      id: '/api/logout'
+      path: '/api/logout'
+      fullPath: '/api/logout'
+      preLoaderRoute: typeof ApiLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/session': {
+      id: '/api/session'
+      path: '/api/session'
+      fullPath: '/api/session'
+      preLoaderRoute: typeof ApiSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/shop': {
+      id: '/api/shop'
+      path: '/api/shop'
+      fullPath: '/api/shop'
+      preLoaderRoute: typeof ApiShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/shop-info': {
+      id: '/api/shop-info'
+      path: '/api/shop-info'
+      fullPath: '/api/shop-info'
+      preLoaderRoute: typeof ApiShopInfoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/shop-photos': {
+      id: '/api/shop-photos'
+      path: '/api/shop-photos'
+      fullPath: '/api/shop-photos'
+      preLoaderRoute: typeof ApiShopPhotosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/shop-save': {
+      id: '/api/shop-save'
+      path: '/api/shop-save'
+      fullPath: '/api/shop-save'
+      preLoaderRoute: typeof ApiShopSaveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/actions/$action': {
+      id: '/api/actions/$action'
+      path: '/api/actions/$action'
+      fullPath: '/api/actions/$action'
+      preLoaderRoute: typeof ApiActionsActionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/backups/$id': {
+      id: '/api/backups/$id'
+      path: '/api/backups/$id'
+      fullPath: '/api/backups/$id'
+      preLoaderRoute: typeof ApiBackupsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/photos/$id': {
+      id: '/api/photos/$id'
+      path: '/api/photos/$id'
+      fullPath: '/api/photos/$id'
+      preLoaderRoute: typeof ApiPhotosIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface AppRouteChildren {
+  AppBermasalahRoute: typeof AppBermasalahRoute
+  AppDompetRoute: typeof AppDompetRoute
+  AppHutangRoute: typeof AppHutangRoute
+  AppKasirRoute: typeof AppKasirRoute
   AppKatalogRoute: typeof AppKatalogRoute
   AppLaporanRoute: typeof AppLaporanRoute
+  AppPelangganRoute: typeof AppPelangganRoute
+  AppPengaturanRoute: typeof AppPengaturanRoute
+  AppPengeluaranRoute: typeof AppPengeluaranRoute
   AppPenjualanRoute: typeof AppPenjualanRoute
   AppRiwayatRoute: typeof AppRiwayatRoute
+  AppSampahRoute: typeof AppSampahRoute
+  AppSetoranRoute: typeof AppSetoranRoute
   AppStokRoute: typeof AppStokRoute
   AppIndexRoute: typeof AppIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppBermasalahRoute: AppBermasalahRoute,
+  AppDompetRoute: AppDompetRoute,
+  AppHutangRoute: AppHutangRoute,
+  AppKasirRoute: AppKasirRoute,
   AppKatalogRoute: AppKatalogRoute,
   AppLaporanRoute: AppLaporanRoute,
+  AppPelangganRoute: AppPelangganRoute,
+  AppPengaturanRoute: AppPengaturanRoute,
+  AppPengeluaranRoute: AppPengeluaranRoute,
   AppPenjualanRoute: AppPenjualanRoute,
   AppRiwayatRoute: AppRiwayatRoute,
+  AppSampahRoute: AppSampahRoute,
+  AppSetoranRoute: AppSetoranRoute,
   AppStokRoute: AppStokRoute,
   AppIndexRoute: AppIndexRoute,
 }
@@ -174,6 +635,19 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
+  LoginRoute: LoginRoute,
+  ApiSplatRoute: ApiSplatRoute,
+  ApiKasirLogRoute: ApiKasirLogRoute,
+  ApiLoginRoute: ApiLoginRoute,
+  ApiLogoutRoute: ApiLogoutRoute,
+  ApiSessionRoute: ApiSessionRoute,
+  ApiShopRoute: ApiShopRoute,
+  ApiShopInfoRoute: ApiShopInfoRoute,
+  ApiShopPhotosRoute: ApiShopPhotosRoute,
+  ApiShopSaveRoute: ApiShopSaveRoute,
+  ApiActionsActionRoute: ApiActionsActionRoute,
+  ApiBackupsIdRoute: ApiBackupsIdRoute,
+  ApiPhotosIdRoute: ApiPhotosIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

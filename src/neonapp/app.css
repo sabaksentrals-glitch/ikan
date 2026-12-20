@@ -1,0 +1,35 @@
+.form-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.busy-status {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: #111954;
+  color: #fff;
+  box-shadow: 0 0 24px #125bff80;
+}
+@media screen {
+  dialog > .form-fieldset {
+    width: 100%;
+  }
+  .boot {
+    padding: 32px;
+    text-align: center;
+  }
+  .field small {
+    line-height: 1.6;
+  }
+}
+@media print {
+  .busy-status {
+    display: none !important;
+  }
+}

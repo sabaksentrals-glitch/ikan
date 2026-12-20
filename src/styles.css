@@ -1,31 +1,10 @@
-@import "tailwindcss";
-@import "./ikanin.css";
+@import "./neonapp/reference.css";
 
-@theme {
-  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
-  --color-ink: #0e4fb8;
-  --color-teal: #1a73e8;
-  --color-teal-dark: #155fcc;
-  --color-lime: #5ce1ea;
-  --color-paper: #eef4fb;
-  --color-muted: #5d7390;
-  --color-line: #d5e3f2;
-  --color-danger: #b43f31;
-  --color-amber: #c27812;
-}
+#boot-fallback[hidden] { display: none !important; }
 
 @layer base {
-  html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
-  }
-  h1,
-  h2,
-  h3 {
-    text-wrap: balance;
   }
 }

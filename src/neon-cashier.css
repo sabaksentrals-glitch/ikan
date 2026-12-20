@@ -1,0 +1,320 @@
+.shell.neon-sale {
+  background: #050814;
+  color: #f8fbff;
+}
+
+.shell.neon-sale .workspace,
+.shell.neon-sale .main {
+  background:
+    radial-gradient(520px 280px at 110% 0%, #7c3aed66, transparent 60%),
+    radial-gradient(420px 240px at -10% 18%, #2563eb55, transparent 62%),
+    linear-gradient(180deg, #07122b 0%, #050814 42%, #04060f 100%);
+  color: #f8fbff;
+}
+
+.shell.neon-sale .sidebar {
+  background: #070d22;
+  color: #dbeafe;
+}
+
+.shell.neon-sale .topbar {
+  background: transparent;
+  border-bottom: 0;
+  height: auto;
+  min-height: 72px;
+  padding: 12px 16px 0;
+}
+
+.shell.neon-sale .breadcrumb,
+.shell.neon-sale .mode-note,
+.shell.neon-sale .topbar .separator,
+.shell.neon-sale .menu-toggle {
+  display: none;
+}
+
+.shell.neon-sale .avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: #2563eb;
+  color: #fff;
+  box-shadow: 0 0 16px #3b82f688;
+}
+
+.shell.neon-sale .sale-head {
+  position: relative;
+  min-height: 118px;
+  margin: 4px 0 12px;
+  padding-right: 118px;
+}
+
+.shell.neon-sale .sale-head h1 {
+  color: #fff;
+  letter-spacing: -0.04em;
+  font-size: 2rem;
+  font-weight: 760;
+  line-height: 1.05;
+}
+
+.shell.neon-sale .sale-head p {
+  color: #dbe4f5;
+  margin-top: 6px;
+  max-width: 230px;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.shell.neon-sale .eyebrow {
+  color: #d6e4ff;
+  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+}
+
+.shell.neon-sale .sale-hero {
+  position: absolute;
+  right: -18px;
+  top: -18px;
+  width: 168px;
+  height: 140px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 16px #7c3aed88);
+}
+
+.shell.neon-sale .scale-status {
+  color: #e5edf8;
+  margin-bottom: 12px;
+}
+
+.shell.neon-sale .scale-status .button {
+  color: #e0f2fe;
+  background: #0b1d4d;
+  border: 1px solid #60a5fa;
+  border-radius: 14px;
+  box-shadow: 0 0 16px #2563eb66;
+}
+
+.shell.neon-sale .cashier-tools {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.shell.neon-sale .cashier-tools .field label,
+.shell.neon-sale .footer-line {
+  color: #bfdbfe;
+}
+
+.shell.neon-sale .search-box,
+.shell.neon-sale .cashier-tools select {
+  background: #071633;
+  color: #fff;
+  border: 1px solid #3b82f6;
+  border-radius: 16px;
+  box-shadow: inset 0 0 18px #1e3a8a55, 0 0 0 1px #1d4ed844;
+}
+
+.shell.neon-sale .search-box input {
+  color: #fff;
+  background: transparent;
+}
+
+.shell.neon-sale .search-box input::placeholder {
+  color: #93c5fd;
+}
+
+.shell.neon-sale .cashier-products {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.shell.neon-sale .sale-product {
+  color: #fff;
+  background: linear-gradient(180deg, #0d3b86 0%, #071433 72%);
+  border: 1px solid #60a5fa;
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px #3b82f666, 0 10px 24px #02061788, inset 0 0 22px #1d4ed844;
+}
+
+.shell.neon-sale .sale-product:disabled {
+  opacity: 0.45;
+}
+
+.shell.neon-sale .sale-product .product-image {
+  height: 112px;
+  background:
+    radial-gradient(circle at 70% 80%, #38bdf855, transparent 42%),
+    linear-gradient(180deg, #0a2a62, #06122e);
+}
+
+.shell.neon-sale .sale-product .pill,
+.shell.neon-sale .sale-product .image-caption {
+  display: none;
+}
+
+.shell.neon-sale .sale-product .fish-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shell.neon-sale .sale-product .product-content {
+  padding: 10px 12px 12px;
+}
+
+.shell.neon-sale .sale-product h3 {
+  color: #fff;
+  font-size: 1.15rem;
+}
+
+.shell.neon-sale .sale-product .product-price {
+  color: #67e8f9;
+  margin-top: 2px;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.shell.neon-sale .sale-product .product-price small {
+  color: #67e8f9;
+  font-size: 0.95rem;
+}
+
+.shell.neon-sale .tier-mini {
+  width: 100%;
+  margin-top: 4px;
+  color: #dbeafe;
+  font-size: 0.68rem;
+}
+
+.shell.neon-sale .tier-mini td {
+  padding: 1px 0;
+}
+
+.shell.neon-sale .tier-mini td:last-child {
+  text-align: right;
+  color: #a5f3fc;
+}
+
+.shell.neon-sale .stock-line {
+  align-items: flex-end;
+  margin-top: 8px;
+}
+
+.shell.neon-sale .stock-ready {
+  display: grid;
+  line-height: 1.15;
+}
+
+.shell.neon-sale .stock-ready em {
+  color: #dbeafe;
+  font-style: normal;
+  font-size: 0.78rem;
+}
+
+.shell.neon-sale .stock-ready strong {
+  color: #fff;
+  font-size: 1.05rem;
+}
+
+.shell.neon-sale .add-circle {
+  width: 46px;
+  height: 46px;
+  color: #fff;
+  background: linear-gradient(180deg, #fb923c, #ea580c);
+  border-radius: 999px;
+  box-shadow: 0 8px 16px #ea580c88;
+}
+
+.shell.neon-sale .sale-product:last-child:nth-child(odd) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 46%);
+  grid-column: 1 / -1;
+  align-items: stretch;
+}
+
+.shell.neon-sale .sale-product:last-child:nth-child(odd) .product-image {
+  order: 2;
+  height: 100%;
+  min-height: 148px;
+}
+
+.shell.neon-sale .sale-product:last-child:nth-child(odd) .product-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.shell.neon-sale .mobile-cartbar {
+  color: #fff;
+  background: linear-gradient(90deg, #2563eb, #7c3aed 70%, #c026d3);
+  border: 1px solid #93c5fd;
+  border-radius: 18px;
+  box-shadow: 0 0 22px #7c3aed88;
+}
+
+.shell.neon-sale .cart-badge {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.shell.neon-sale .cart-badge b {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.68rem;
+  display: grid;
+  place-items: center;
+}
+
+.shell.neon-sale .cart-label {
+  flex: 1;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.shell.neon-sale .mobile-cartbar strong {
+  font-size: 1.05rem;
+}
+
+.shell.neon-sale .bottom-nav {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  gap: 10px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+}
+
+.shell.neon-sale .bottom-nav a {
+  color: #bfdbfe;
+  background: #071433cc;
+  border: 1px solid #1d4ed8;
+  border-radius: 16px;
+  min-height: 58px;
+}
+
+.shell.neon-sale .bottom-nav a.active {
+  color: #fff;
+  background: #0c2458;
+  border-color: #60a5fa;
+  box-shadow: 0 0 16px #2563eb99;
+}
+
+.shell.neon-sale .cart {
+  color: #e5edf8;
+  background: #071433;
+  border: 1px solid #3b82f6;
+  border-radius: 18px;
+}
+
+.shell.neon-sale .footer-line {
+  color: #93c5fd;
+}

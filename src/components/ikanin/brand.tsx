@@ -4,7 +4,7 @@ export function Brand({ className, compact = false }: { className?: string; comp
   return (
     <div className={cn("brand", compact && "compact", className)}>
       <div className="brand-card">
-        <img src="/logo-mark.png" alt="Perikanan Sabak Sentral" width={52} height={52} />
+        <img src="/logo-mark-192.png" alt="Perikanan Sabak Sentral" width={52} height={52} />
         {compact ? (
           <div className="brand-app-mobile">
             <span>Penjualan Ikan</span>

@@ -4,11 +4,49 @@ import { dateShift, dateText, todayWIB } from "@/lib/ikanin/format";
 import type { Period } from "@/lib/ikanin/types";
 import { useIkanin } from "@/lib/ikanin/store";
 
+export function DetailsPanel({
+  title,
+  hint,
+  extra,
+  children,
+  defaultOpen = false,
+  className = "",
+}: {
+  title: ReactNode;
+  hint?: ReactNode;
+  extra?: ReactNode;
+  children: ReactNode;
+  defaultOpen?: boolean;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <details
+      className={"panel details-panel " + className}
+      open={open}
+      onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}
+    >
+      <summary className="panel-head">
+        <div className="panel-title">
+          <h2>{title}</h2>
+          {hint ? <div className="panel-hint">{hint}</div> : null}
+        </div>
+        {extra ? (
+          <div className="panel-extra" onClick={(e) => e.stopPropagation()}>
+            {extra}
+          </div>
+        ) : null}
+      </summary>
+      <div className="details-body">{children}</div>
+    </details>
+  );
+}
+
 export function PageHeading({
   title,
   sub,
   actions,
-  eyebrow = "OPERASIONAL TOKO",
+  eyebrow = "Operasional toko",
 }: {
   title: string;
   sub: string;
@@ -182,6 +220,7 @@ export function PeriodMenu({
 const PERIOD_OPTIONS = [
   { value: "today", label: "Hari ini" },
   { value: "week", label: "7 hari terakhir" },
+  { value: "days14", label: "14 hari terakhir" },
   { value: "month", label: "30 hari terakhir" },
   { value: "range", label: "Rentang tanggal" },
 ];
@@ -200,9 +239,11 @@ export function PeriodSelect() {
       ? "Hari ini"
       : period === "week"
         ? "7 hari terakhir"
-        : period === "month"
-          ? "30 hari terakhir"
-          : `${dateText(from, { day: "numeric", month: "short" })} – ${dateText(to, { day: "numeric", month: "short" })}`;
+        : period === "days14"
+          ? "14 hari terakhir"
+          : period === "month"
+            ? "30 hari terakhir"
+            : `${dateText(from, { day: "numeric", month: "short" })} – ${dateText(to, { day: "numeric", month: "short" })}`;
 
   return (
     <PeriodMenu

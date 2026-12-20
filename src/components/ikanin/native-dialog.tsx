@@ -29,12 +29,7 @@ export function NativeDialog({
         onClose();
       }}
       onClick={(e) => {
-        const el = ref.current;
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
-          onClose();
-        }
+        e.stopPropagation();
       }}
     >
       {open ? children : null}

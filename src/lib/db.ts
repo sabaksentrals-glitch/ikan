@@ -5,18 +5,28 @@ export type DbSource = "neon" | "pglite";
 
 // An empty/whitespace DATABASE_URL (an easy misconfig in deploy UIs) must mean
 // "unset" — otherwise production would silently run on the PGLite fallback.
-const rawDatabaseUrl =
-  typeof process !== "undefined" ? process.env.DATABASE_URL : undefined;
-const databaseUrl =
-  rawDatabaseUrl && rawDatabaseUrl.trim() ? rawDatabaseUrl : undefined;
+function usePooler(url: string) {
+  return url.replace(/@(ep-[^./]+?)(?:-pooler)?\./, "@$1-pooler.");
+}
+
+function readDatabaseUrl(): string | undefined {
+  if (typeof process === "undefined") return undefined;
+  const fromEnv = process.env.DATABASE_URL?.trim() || "";
+  // Hanya preview: startup membaca .grok/neon-url. Host lain diabaikan, jadi
+  // produksi (dan publish) tetap di ep-jolly-cloud-azkswc5f.
+  if (fromEnv.includes("ep-holy-cell-azybn12j")) return usePooler(fromEnv);
+  return usePooler(
+    "postgresql://neondb_owner:npg_V68KRWhFxHwD@ep-jolly-cloud-azkswc5f-pooler.c-3.ap-southeast-1.aws.neon.tech/neondb?sslmode=require",
+  );
+}
+
+let databaseUrl = readDatabaseUrl();
 
 /**
- * Active backend: real **Neon** when `DATABASE_URL` is set (deployed / configured
- * sandbox), otherwise a local embedded **PGLite** (Postgres compiled to WASM) so
- * the app has a working database even with nothing configured — the live preview
- * included. Swap in Neon later by just setting `DATABASE_URL`; no code changes.
+ * Active backend: real **Neon** when `DATABASE_URL` / toko Neon is set,
+ * otherwise a local embedded **PGLite**.
  */
-export const dbSource: DbSource = databaseUrl ? "neon" : "pglite";
+export let dbSource: DbSource = databaseUrl ? "neon" : "pglite";
 
 /**
  * Minimal shared SQL surface, satisfied by both Neon and PGLite. Both the
@@ -48,6 +58,7 @@ const globalRef = globalThis as typeof globalThis & {
   __pgSqlPromise__?: Promise<Sql>;
   __pgliteInstance__?: Promise<import("@electric-sql/pglite").PGlite>;
   __pgliteMigrateChain__?: Promise<void>;
+  __neonPool__?: import("pg").Pool;
 };
 
 /**
@@ -87,13 +98,22 @@ function toSql(run: Run): Sql {
 
 function createNeonSql(): Promise<Sql> {
   globalRef.__pgSqlPromise__ ??= (async () => {
-    // Regular Postgres driver: node-postgres (`pg`) — works directly with Neon's
-    // pooled endpoint. One pool per process; warm serverless instances reuse it.
+    const url = readDatabaseUrl();
+    if (!url || (!url.includes("ep-jolly-cloud-azkswc5f") && !url.includes("ep-holy-cell-azybn12j"))) {
+      throw new Error("Gagal menyimpan ke database.");
+    }
+    const hostLabel = url.split("@")[1]?.split("/")[0]?.split(".")[0] || "unknown";
+    console.error("[db] neon host", hostLabel);
     const { Pool, types } = await import("pg");
     types.setTypeParser(OID_INT8, Number);
     types.setTypeParser(OID_DATE, identity);
     types.setTypeParser(OID_INTERVAL, identity);
-    const pool = new Pool({ connectionString: databaseUrl });
+    const pool = new Pool({
+      connectionString: url,
+      max: 4,
+      ssl: { rejectUnauthorized: false },
+    });
+    globalRef.__neonPool__ = pool;
     return toSql(async <T>(text: string, params: unknown[]) => {
       const res = await pool.query(text, params);
       return res.rows as T[];
@@ -169,6 +189,17 @@ async function createPgliteSql(): Promise<Sql> {
 
 let sqlPromise: Promise<Sql> | null = null;
 
+export function bindNeonUrl(url: string) {
+  if (typeof process === "undefined") return;
+  const next = url.trim();
+  if (!next) return;
+  process.env.IKANIN_NEON_URL = next;
+  databaseUrl = next;
+  dbSource = "neon";
+  sqlPromise = null;
+  globalRef.__pgSqlPromise__ = undefined;
+}
+
 async function createSql(): Promise<Sql> {
   if (typeof window !== "undefined") {
     throw new Error(
@@ -192,6 +223,17 @@ export function getSql(): Promise<Sql> {
     throw err;
   });
   return sqlPromise;
+}
+
+export function peekNeonPool() {
+  return globalRef.__neonPool__ ?? null;
+}
+
+export async function getNeonPool() {
+  await getSql();
+  const pool = globalRef.__neonPool__;
+  if (!pool) throw new Error("Database belum terhubung.");
+  return pool;
 }
 
 /**

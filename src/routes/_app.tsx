@@ -1,14 +1,5 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
-import { AppShell } from "@/components/ikanin/shell";
+import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_app")({
-  component: AppLayout,
+  component: () => null,
 });
-
-function AppLayout() {
-  return (
-    <AppShell>
-      <Outlet />
-    </AppShell>
-  );
-}

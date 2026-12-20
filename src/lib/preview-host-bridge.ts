@@ -5,7 +5,6 @@
  * Top-level runs (download/export, local `npm run dev`, deployed sites) noop.
  */
 
-import { z } from "zod";
 import { CONNECTOR_TOKEN_READY_EVENT } from "./app-data/types";
 import { resolveParentEmbedderOrigin } from "./preview-embedder-origin";
 
@@ -17,30 +16,6 @@ export {
 
 export const PREVIEW_BRIDGE_CHANNEL = "grok-preview-bridge" as const;
 export const PREVIEW_BRIDGE_VERSION = 1 as const;
-
-const EnvelopeSchema = z.object({
-  channel: z.literal(PREVIEW_BRIDGE_CHANNEL),
-  version: z.number().int().positive(),
-  type: z.string().min(1),
-});
-
-const HelloSchema = EnvelopeSchema.extend({
-  type: z.literal("hello"),
-});
-
-const NavigateSchema = EnvelopeSchema.extend({
-  type: z.literal("navigate"),
-  path: z.string().min(1),
-});
-
-const HistorySchema = EnvelopeSchema.extend({
-  type: z.literal("history"),
-  delta: z.union([z.literal(-1), z.literal(1)]),
-});
-
-const ConnectorTokenReadySchema = EnvelopeSchema.extend({
-  type: z.literal("connector-token-ready"),
-});
 
 export type PreviewHostBridgeOptions = {
   /** Prefer the app router when available; falls back to history.pushState. */
@@ -180,49 +155,45 @@ export function installPreviewHostBridge(
     });
   };
 
-  // Host re-handshake: it may have (re)mounted after our install-time
-  // announce, or asked before we hydrated. Announce again.
-  const onHello = (data: unknown) => {
-    if (!HelloSchema.safeParse(data).success) return;
-    announce();
-  };
+  let disposed = false;
+  let parseHostMessage: ((data: unknown, version: number) => {
+    type: string;
+    path?: string;
+    delta?: -1 | 1;
+  } | null) | null = null;
+  const queued: MessageEvent[] = [];
 
-  const onNavigate = (data: unknown) => {
-    const parsed = NavigateSchema.safeParse(data);
-    if (!parsed.success) return;
-    navigate(parsed.data.path);
-    // Router navigations often update location asynchronously; report after a tick.
-    queueMicrotask(reportLocation);
-  };
-
-  const onHistory = (data: unknown) => {
-    const parsed = HistorySchema.safeParse(data);
-    if (!parsed.success) return;
-    // Do not history.go(-1) off the first entry — that leaves the preview.
-    if (parsed.data.delta === -1 && isAtHistoryRoot()) return;
-    // Location sync comes from the popstate listener once history settles.
-    window.history.go(parsed.data.delta);
-  };
-
-  const onConnectorTokenReady = (data: unknown) => {
-    if (!ConnectorTokenReadySchema.safeParse(data).success) return;
-    window.dispatchEvent(new Event(CONNECTOR_TOKEN_READY_EVENT));
-  };
-
-  const hostMessageHandlers = new Map<string, (data: unknown) => void>([
-    ["hello", onHello],
-    ["navigate", onNavigate],
-    ["history", onHistory],
-    ["connector-token-ready", onConnectorTokenReady],
-  ]);
-
-  const onMessage = (event: MessageEvent) => {
+  const handle = (event: MessageEvent) => {
+    if (!parseHostMessage) return;
     if (event.source !== window.parent) return;
     if (event.origin !== parentOrigin) return;
+    const parsed = parseHostMessage(event.data, PREVIEW_BRIDGE_VERSION);
+    if (!parsed) return;
+    if (parsed.type === "hello") {
+      announce();
+      return;
+    }
+    if (parsed.type === "navigate" && parsed.path) {
+      navigate(parsed.path);
+      queueMicrotask(reportLocation);
+      return;
+    }
+    if (parsed.type === "history" && (parsed.delta === -1 || parsed.delta === 1)) {
+      if (parsed.delta === -1 && isAtHistoryRoot()) return;
+      window.history.go(parsed.delta);
+      return;
+    }
+    if (parsed.type === "connector-token-ready") {
+      window.dispatchEvent(new Event(CONNECTOR_TOKEN_READY_EVENT));
+    }
+  };
 
-    const envelope = EnvelopeSchema.safeParse(event.data);
-    if (!envelope.success || envelope.data.version !== PREVIEW_BRIDGE_VERSION) return;
-    hostMessageHandlers.get(envelope.data.type)?.(event.data);
+  const onMessage = (event: MessageEvent) => {
+    if (!parseHostMessage) {
+      queued.push(event);
+      return;
+    }
+    handle(event);
   };
 
   const onPopState = () => {
@@ -260,8 +231,15 @@ export function installPreviewHostBridge(
   window.addEventListener("hashchange", onHashChange);
 
   announce();
+  void import("./preview-bridge-schemas").then((mod) => {
+    if (disposed) return;
+    parseHostMessage = mod.parseHostMessage;
+    const waiting = queued.splice(0);
+    for (const event of waiting) handle(event);
+  });
 
   return () => {
+    disposed = true;
     window.removeEventListener("message", onMessage);
     window.removeEventListener("popstate", onPopState);
     window.removeEventListener("hashchange", onHashChange);

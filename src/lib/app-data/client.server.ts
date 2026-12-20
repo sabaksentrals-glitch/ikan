@@ -81,6 +81,10 @@ export function getConnectorAccessToken(): string | null {
   return inboundContext().token;
 }
 
+export function connectorLoginUrl(): string | undefined {
+  return gateSigninUrl(inboundContext());
+}
+
 export { isWorkspacePreview } from "../env.server.ts";
 
 // Digest of the last preview token the gate answered 401 for. The readiness
